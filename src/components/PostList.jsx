@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -39,6 +40,9 @@ export default function PostList() {
       {posts.map((post) => (
         <li key={post.id ?? post.slug}>
           <h3>{post.title}</h3>
+          <h3>
+            <Link to={`/posts/${post.slug}`}>{post.title}</Link>
+          </h3>
           <p>{post.excerpt}</p>
           <span>{post.category?.name ?? post.category}</span> {/* category can be an object or a plain string */}
         </li>
