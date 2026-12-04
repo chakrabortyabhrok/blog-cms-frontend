@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -35,15 +35,17 @@ export default function PostDetail() {
     getPost();
   }, [slug]);
 
-  if (loading) return <p>Loading…</p>;
-  if (error) return <p role="alert">{error}</p>;
+  if (loading) return <p className="text-gray-500">Loading…</p>;
+  if (error) return <p role="alert" className="text-red-600">{error}</p>;
 
   return (
     <article>
-      <Link to="/">← All posts</Link>
-      <h1>{post.title}</h1>
-      <p>{post.category?.name ?? post.category} · {post.published_at}</p>
-      <div>{post.content}</div>
+      <h1 className="text-3xl font-bold text-gray-900">{post.title}</h1>
+      <p className="mt-2 text-sm text-gray-500">
+        {post.category?.name ?? post.category} · {post.published_date}
+      </p>
+      {/* whitespace-pre-line keeps the line breaks from the post text */}
+      <div className="mt-6 leading-relaxed whitespace-pre-line">{post.content}</div>
     </article>
   );
 }
