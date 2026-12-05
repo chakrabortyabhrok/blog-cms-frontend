@@ -42,7 +42,8 @@ export default function PostDetail() {
     <article>
       <h1 className="text-3xl font-bold text-gray-900">{post.title}</h1>
       <p className="mt-2 text-sm text-gray-500">
-        {post.category?.name ?? post.category} · {post.published_date}
+        {/* slice keeps just "2025-09-28" from "2025-09-28T05:44:50Z" */}
+        {post.category?.name ?? post.category} · {post.published_date?.slice(0, 10)}
       </p>
       {/* whitespace-pre-line keeps the line breaks from the post text */}
       <div className="mt-6 leading-relaxed whitespace-pre-line">{post.content}</div>
